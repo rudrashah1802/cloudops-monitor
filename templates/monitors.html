@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CloudOps Monitor</title>
+</head>
+<body>
+
+    <h1>CloudOps Monitor</h1>
+
+    <h2>My Monitors</h2>
+
+    {% for monitor in monitors %}
+        <div>
+            <h3><a href="{% url 'monitor_detail' monitor.id %}">{{ monitor.name }}</a></h3>
+            <p>URL: {{ monitor.url }}</p>
+            <p>Type: {{ monitor.monitor_type }}</p>
+            <p>Active: {{ monitor.is_active }}</p>
+            <p>Check Interval: {{ monitor.check_interval }} seconds</p>
+        </div>
+        <hr>
+    {% empty %}
+        <p>No monitors found.</p>
+    {% endfor %}
+
+</body>
+</html>

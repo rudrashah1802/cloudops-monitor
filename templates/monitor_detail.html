@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ monitor.name }} | CloudOps Monitor</title>
+</head>
+<body>
+
+    <h1>Monitor Details</h1>
+
+    <h2>{{ monitor.name }}</h2>
+
+    <p><strong>URL:</strong> {{ monitor.url }}</p>
+    <p><strong>Type:</strong> {{ monitor.monitor_type }}</p>
+    <p><strong>Active:</strong> {{ monitor.is_active }}</p>
+    <p><strong>Check Interval:</strong> {{ monitor.check_interval }} seconds</p>
+    <p><strong>Created At:</strong> {{ monitor.created_at }}</p>
+    <p><strong>Updated At:</strong> {{ monitor.updated_at }}</p>
+
+    <a href="{% url 'monitor_list' %}">Back to Monitors</a>
+
+</body>
+</html>
