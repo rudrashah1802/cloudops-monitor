@@ -1,0 +1,54 @@
+{% extends 'auth_base.html' %}
+
+{% block title %}Login | CloudOps Monitor{% endblock %}
+
+{% block content %}
+
+<div class="auth-container">
+
+    <div class="auth-brand">
+        <div class="auth-logo">C</div>
+        <h1>CloudOps Monitor</h1>
+        <p>Infrastructure monitoring made simple.</p>
+    </div>
+
+    <div class="auth-card">
+        <h2>Welcome Back</h2>
+        <p class="auth-subtitle">Sign in to access your dashboard.</p>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            {% if form.errors %}
+                <div class="error-message">
+                    Invalid username or password.
+                </div>
+            {% endif %}
+
+            <div class="auth-form-group">
+                <label for="id_username">Username</label>
+                <input type="text" name="username"
+                       id="id_username"
+                       placeholder="Enter username"
+                       autocomplete="username" required>
+            </div>
+
+            <div class="auth-form-group">
+                <label for="id_password">Password</label>
+                <input type="password" name="password"
+                       id="id_password"
+                       placeholder="Enter password"
+                       autocomplete="current-password" required>
+            </div>
+
+            <button type="submit" class="auth-button">
+                Sign In →
+            </button>
+        </form>
+    </div>
+
+    <p class="auth-footer">© 2026 CloudOps Monitor</p>
+
+</div>
+
+{% endblock %}

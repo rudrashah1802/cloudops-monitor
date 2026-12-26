@@ -12,6 +12,8 @@
         <p>Monitor configuration and information.</p>
     </div>
     <a href="{% url 'monitor_list' %}" class="btn btn-secondary">← Back to Monitors</a>
+    <a href="{% url 'edit_monitor' monitor.id %}" class="btn btn-secondary">Edit Monitor</a>
+    <a href="{% url 'delete_monitor' monitor.id %}" class="btn-danger">Delete Monitor</a>
 </div>
 
 <div class="card">

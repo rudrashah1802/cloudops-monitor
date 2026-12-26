@@ -30,7 +30,14 @@
         </nav>
 
         <div class="sidebar-bottom">
+            {% if user.is_authenticated %}
+                <form method="POST" action="{% url 'logout' %}">
+                {% csrf_token %}
+                <button type="submit" class="btn-secondary">Logout</button>
+                </form>
+            {% endif %}
             <div class="sidebar-status">
+               
                 <span class="status-dot"></span>
                 <span>CloudOps Workspace</span>
             </div>

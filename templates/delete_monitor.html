@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+
+{% block title %}Delete Monitor | CloudOps Monitor{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+    <div>
+        <h1>Delete Monitor</h1>
+        <p>Confirm before removing this monitor.</p>
+    </div>
+</div>
+
+<div class="form-container">
+
+    <h2>Are you sure?</h2>
+
+    <p>
+        You are about to delete
+        <strong>{{ monitor.name }}</strong>.
+    </p>
+
+    <p>This action cannot be undone.</p>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <button type="submit" class="btn-danger">
+            Yes, Delete Monitor
+        </button>
+
+        <a href="{% url 'monitor_detail' monitor.id %}"
+           class="btn-secondary">
+            Cancel
+        </a>
+    </form>
+
+</div>
+
+{% endblock %}

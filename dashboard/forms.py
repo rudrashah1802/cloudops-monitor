@@ -56,7 +56,6 @@ class MonitorForm(forms.ModelForm):
 
     def clean(self):
         cleaned_data = super().clean()
-
         name = cleaned_data.get('name')
         url = cleaned_data.get('url')
 
@@ -64,11 +63,14 @@ class MonitorForm(forms.ModelForm):
             duplicate = Monitor.objects.filter(
                 name__iexact=name,
                 url__iexact=url
-            ).exists()
+            )
 
-            if duplicate:
-                raise forms.ValidationError(
-                    'A monitor with this name and URL already exists.'
-                )
+        # Exclude the current monitor while editing
+        if self.instance.pk:
+            duplicate = duplicate.exclude(pk=self.instance.pk)
 
+        if duplicate.exists():
+            raise forms.ValidationError(
+                'A monitor with this name and URL already exists.'
+            )
         return cleaned_data
