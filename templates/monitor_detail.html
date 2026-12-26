@@ -1,24 +1,73 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ monitor.name }} | CloudOps Monitor</title>
-</head>
-<body>
 
-    <h1>Monitor Details</h1>
+{% extends 'base.html' %}
 
-    <h2>{{ monitor.name }}</h2>
+{% block title %}{{ monitor.name }} | CloudOps Monitor{% endblock %}
+{% block breadcrumb %}Monitor Details{% endblock %}
 
-    <p><strong>URL:</strong> {{ monitor.url }}</p>
-    <p><strong>Type:</strong> {{ monitor.monitor_type }}</p>
-    <p><strong>Active:</strong> {{ monitor.is_active }}</p>
-    <p><strong>Check Interval:</strong> {{ monitor.check_interval }} seconds</p>
-    <p><strong>Created At:</strong> {{ monitor.created_at }}</p>
-    <p><strong>Updated At:</strong> {{ monitor.updated_at }}</p>
+{% block content %}
 
-    <a href="{% url 'monitor_list' %}">Back to Monitors</a>
+<div class="page-heading">
+    <div>
+        <h1>{{ monitor.name }}</h1>
+        <p>Monitor configuration and information.</p>
+    </div>
+    <a href="{% url 'monitor_list' %}" class="btn btn-secondary">← Back to Monitors</a>
+</div>
 
-</body>
-</html>
+<div class="card">
+    <h2 class="card-title" style="margin-bottom: 22px;">Monitor Information</h2>
+
+    <div class="detail-grid">
+        <div>
+            <div class="detail-label">Monitor Name</div>
+            <div class="detail-value">{{ monitor.name }}</div>
+        </div>
+
+        <div>
+            <div class="detail-label">Monitor Type</div>
+            <div class="detail-value">{{ monitor.get_monitor_type_display }}</div>
+        </div>
+
+        <div>
+            <div class="detail-label">Website / API URL</div>
+            <div class="detail-value">
+                <a href="{{ monitor.url }}" target="_blank" rel="noopener noreferrer" style="color: #60a5fa;">
+                    {{ monitor.url }}
+                </a>
+            </div>
+        </div>
+
+        <div>
+            <div class="detail-label">Status</div>
+            <div>
+                {% if monitor.is_active %}
+                    <span class="pill pill-active">Active</span>
+                {% else %}
+                    <span class="pill pill-inactive">Inactive</span>
+                {% endif %}
+            </div>
+        </div>
+
+        <div>
+            <div class="detail-label">Check Interval</div>
+            <div class="detail-value">{{ monitor.check_interval }} seconds</div>
+        </div>
+
+        <div>
+            <div class="detail-label">Database ID</div>
+            <div class="detail-value">#{{ monitor.id }}</div>
+        </div>
+
+        <div>
+            <div class="detail-label">Created At</div>
+            <div class="detail-value">{{ monitor.created_at|date:"d M Y, H:i" }}</div>
+        </div>
+
+        <div>
+            <div class="detail-label">Last Updated</div>
+            <div class="detail-value">{{ monitor.updated_at|date:"d M Y, H:i" }}</div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

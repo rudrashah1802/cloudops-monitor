@@ -1,4 +1,5 @@
 from django.db import models
+from django.db.models.functions import Lower
 
 # Create your models here.
 class Monitor(models.Model):
@@ -13,3 +14,11 @@ class Monitor(models.Model):
     check_interval=models.PositiveIntegerField(default=300)
     created_at=models.DateTimeField(auto_now_add=True)
     updated_at=models.DateTimeField(auto_now=True)
+class Meta:
+    constraints = [
+        models.UniqueConstraint(
+            Lower('name'),
+            Lower('url'),
+            name='unique_monitor_name_url_ci'
+        )
+    ]

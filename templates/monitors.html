@@ -1,28 +1,46 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CloudOps Monitor</title>
-</head>
-<body>
 
-    <h1>CloudOps Monitor</h1>
+{% extends 'base.html' %}
 
-    <h2>My Monitors</h2>
+{% block title %}Monitors | CloudOps Monitor{% endblock %}
+{% block breadcrumb %}Monitors{% endblock %}
 
+{% block content %}
+
+<div class="page-heading">
+    <div>
+        <h1>My Monitors</h1>
+        <p>Manage and view your registered websites and APIs.</p>
+    </div>
+    <a href="{% url 'create_monitor' %}" class="btn">+ Add Monitor</a>
+</div>
+
+<div class="monitor-list">
     {% for monitor in monitors %}
-        <div>
-            <h3><a href="{% url 'monitor_detail' monitor.id %}">{{ monitor.name }}</a></h3>
-            <p>URL: {{ monitor.url }}</p>
-            <p>Type: {{ monitor.monitor_type }}</p>
-            <p>Active: {{ monitor.is_active }}</p>
-            <p>Check Interval: {{ monitor.check_interval }} seconds</p>
-        </div>
-        <hr>
-    {% empty %}
-        <p>No monitors found.</p>
-    {% endfor %}
+        <a href="{% url 'monitor_detail' monitor.id %}" class="monitor-item">
+            <div>
+                <div class="monitor-name">{{ monitor.name }}</div>
+                <div class="monitor-url">{{ monitor.url }}</div>
 
-</body>
-</html>
+                <div class="muted" style="margin-top: 9px;">
+                    {{ monitor.get_monitor_type_display }}
+                    &nbsp; · &nbsp;
+                    Every {{ monitor.check_interval }} seconds
+                </div>
+            </div>
+
+            {% if monitor.is_active %}
+                <span class="pill pill-active">Active</span>
+            {% else %}
+                <span class="pill pill-inactive">Inactive</span>
+            {% endif %}
+        </a>
+    {% empty %}
+        <div class="card empty-state">
+            <h3>No monitors found</h3>
+            <p style="margin: 10px 0 18px;">Start by adding your first website or API.</p>
+            <a href="{% url 'create_monitor' %}" class="btn">Create Monitor</a>
+        </div>
+    {% endfor %}
+</div>
+
+{% endblock %}

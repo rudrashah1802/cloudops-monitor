@@ -1,11 +1,69 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>HomePage</title>
-</head>
-<body>
-    <h1>CloudOps Monitor welcome page</h1>
-</body>
-</html>
+
+{% extends 'base.html' %}
+
+{% block title %}Overview | CloudOps Monitor{% endblock %}
+{% block breadcrumb %}Overview{% endblock %}
+
+{% block content %}
+
+<div class="page-heading">
+    <div>
+        <h1>Overview</h1>
+        <p>Welcome to your CloudOps monitoring workspace.</p>
+    </div>
+    <a href="{% url 'create_monitor' %}" class="btn">+ Add Monitor</a>
+</div>
+
+<div class="stats-grid">
+    <div class="card">
+        <div class="stat-label">Total Monitors</div>
+        <div class="stat-value">{{ total_monitors }}</div>
+        <div class="stat-note">Registered monitors</div>
+    </div>
+
+    <div class="card">
+        <div class="stat-label">Active Monitors</div>
+        <div class="stat-value">{{ active_monitors }}</div>
+        <div class="stat-note">Currently enabled</div>
+    </div>
+
+    <div class="card">
+        <div class="stat-label">Inactive Monitors</div>
+        <div class="stat-value">{{ inactive_monitors }}</div>
+        <div class="stat-note">Currently disabled</div>
+    </div>
+</div>
+
+<div class="card">
+    <div class="page-heading">
+        <div>
+            <h2 class="card-title">Monitoring overview</h2>
+            <p class="muted">Your recently registered monitors.</p>
+        </div>
+        <a href="{% url 'monitor_list' %}" class="btn btn-secondary">View all</a>
+    </div>
+
+    <div class="monitor-list">
+        {% for monitor in recent_monitors %}
+            <a href="{% url 'monitor_detail' monitor.id %}" class="monitor-item">
+                <div>
+                    <div class="monitor-name">{{ monitor.name }}</div>
+                    <div class="monitor-url">{{ monitor.url }}</div>
+                </div>
+
+                {% if monitor.is_active %}
+                    <span class="pill pill-active">Active</span>
+                {% else %}
+                    <span class="pill pill-inactive">Inactive</span>
+                {% endif %}
+            </a>
+        {% empty %}
+            <div class="empty-state">
+                <h3>No monitors yet</h3>
+                <p>Create your first monitor to get started.</p>
+            </div>
+        {% endfor %}
+    </div>
+</div>
+
+{% endblock %}

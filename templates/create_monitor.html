@@ -1,0 +1,35 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Create Monitor | CloudOps Monitor{% endblock %}
+{% block breadcrumb %}Create Monitor{% endblock %}
+
+{% block content %}
+
+<div class="page-heading">
+    <div>
+        <h1>Create New Monitor</h1>
+        <p>Add a website or API to your monitoring workspace.</p>
+    </div>
+    <a href="{% url 'monitor_list' %}" class="btn btn-secondary">← Back</a>
+</div>
+
+<div class="card form-card">
+    <h2 class="card-title">Monitor Configuration</h2>
+    <p class="muted" style="margin-bottom: 25px;">
+        Enter the details of the website or API you want to monitor.
+    </p>
+
+    <form method="POST">
+        {% csrf_token %}
+        {{ form.non_field_errors }}
+        {{ form.as_p }}
+
+        <div class="actions">
+            <button type="submit" class="btn">Create Monitor</button>
+            <a href="{% url 'monitor_list' %}" class="btn btn-secondary">Cancel</a>
+        </div>
+    </form>
+</div>
+
+{% endblock %}
